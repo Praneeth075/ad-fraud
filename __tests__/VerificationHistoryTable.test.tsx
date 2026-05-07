@@ -1,7 +1,4 @@
-﻿/**
- * @jest-environment jsdom
- */
-import React from "react";
+﻿import React from "react";
 import { render, screen } from "@testing-library/react";
 import { VerificationHistoryTable } from "@/components/identity/VerificationHistoryTable";
 import { verificationHistory } from "@/data/identity";

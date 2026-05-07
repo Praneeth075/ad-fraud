@@ -16,7 +16,6 @@ export function useVerification() {
     setPhoneNumber(phone);
     setScanState("scanning");
 
-    // Simulate async verification
     setTimeout(() => {
       setScanState("complete");
       setIsVerified(true);

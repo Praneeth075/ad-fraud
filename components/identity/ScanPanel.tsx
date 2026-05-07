@@ -25,7 +25,6 @@ export function ScanPanel() {
         <CardTitle className="text-sm">Identity Scanning &amp; Verification</CardTitle>
       </CardHeader>
       <CardContent className="space-y-4 pt-4">
-        {/* Phone Verification */}
         <div className="flex items-center justify-between rounded-lg border border-border p-3">
           <div className="flex items-center gap-3">
             <div className="flex size-9 items-center justify-center rounded-lg bg-muted">
@@ -58,7 +57,6 @@ export function ScanPanel() {
           </div>
         </div>
 
-        {/* Document Scan */}
         <div className="rounded-lg border border-border p-3">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
@@ -92,7 +90,6 @@ export function ScanPanel() {
           )}
         </div>
 
-        {/* Upload */}
         <div className="flex items-center justify-between rounded-lg border border-dashed border-border p-3">
           <div className="flex items-center gap-3">
             <div className="flex size-9 items-center justify-center rounded-lg bg-muted">
@@ -110,7 +107,6 @@ export function ScanPanel() {
           </Button>
         </div>
 
-        {/* User Profile (shown after scan) */}
         {userProfile && (
           <div className="rounded-lg border border-border p-3">
             <div className="mb-2 flex items-center justify-between">
@@ -130,7 +126,6 @@ export function ScanPanel() {
           </div>
         )}
 
-        {/* Scanning placeholder */}
         {!userProfile && (
           <div className="rounded-lg border border-border p-3">
             <div className="mb-2 flex items-center justify-between">

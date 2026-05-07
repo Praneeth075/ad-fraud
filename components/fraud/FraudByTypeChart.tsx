@@ -17,13 +17,12 @@ import {
   type ChartConfig,
 } from "@/components/ui/chart";
 
-// Each bar gets its own color matching the screenshot
 const barData = [
-  { type: "Bots",        value: 35_000, color: "#3b82f6" }, // blue
-  { type: "Click Farm",  value: 28_000, color: "#22c55e" }, // green
-  { type: "Geo",         value: 18_000, color: "#06b6d4" }, // cyan/teal
-  { type: "Data Center", value: 14_000, color: "#f97316" }, // orange
-  { type: "Hidden Ads",  value: 9_000,  color: "#ef4444" }, // red
+  { type: "Bots",        value: 35_000, color: "#3b82f6" },
+  { type: "Click Farm",  value: 28_000, color: "#22c55e" },
+  { type: "Geo",         value: 18_000, color: "#06b6d4" },
+  { type: "Data Center", value: 14_000, color: "#f97316" },
+  { type: "Hidden Ads",  value: 9_000,  color: "#ef4444" },
 ];
 
 const chartConfig: ChartConfig = {

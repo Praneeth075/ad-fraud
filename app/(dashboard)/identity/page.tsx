@@ -12,7 +12,6 @@ import { UserStatusChart } from "@/components/identity/UserStatusChart";
 import { VerificationHistoryTable } from "@/components/identity/VerificationHistoryTable";
 
 export default function IdentityDashboardPage() {
-  // Live clock — updates every minute
   const [now, setNow] = React.useState(() => new Date());
   React.useEffect(() => {
     const id = setInterval(() => setNow(new Date()), 60_000);
@@ -21,7 +20,6 @@ export default function IdentityDashboardPage() {
 
   return (
     <div className="space-y-4">
-      {/* ── Page header with live date/time ── */}
       <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h1 className="font-heading text-xl font-semibold">
@@ -42,7 +40,6 @@ export default function IdentityDashboardPage() {
         </div>
       </div>
 
-      {/* KPI Cards — all labelled "Today" */}
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         <StatCard
           title="Total Users"
@@ -69,9 +66,7 @@ export default function IdentityDashboardPage() {
         />
       </div>
 
-      {/* Main two-column layout */}
       <div className="grid grid-cols-1 gap-4 xl:grid-cols-3">
-        {/* Left: Scan + charts + history */}
         <div className="space-y-4 xl:col-span-2">
           <ScanPanel />
 
@@ -83,7 +78,6 @@ export default function IdentityDashboardPage() {
           <VerificationHistoryTable />
         </div>
 
-        {/* Right: Scan results */}
         <div className="xl:col-span-1">
           <ScanResultsPanel />
         </div>

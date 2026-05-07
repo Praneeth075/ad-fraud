@@ -2,10 +2,8 @@
 
 import { useMemo } from "react";
 import { userStatusDistribution, verificationSuccessRate } from "@/data/identity";
+import { fraudTrendData, fraudByTypeData, fraudSourcesData } from "@/data/fraud";
 import type { ChartConfig } from "@/components/ui/chart";
-
-// Fraud trend & bar/pie charts now own their data + config inline for full
-// colour control. This hook only serves the identity charts.
 
 export function useUserStatusChart() {
   const config: ChartConfig = useMemo(
@@ -35,9 +33,6 @@ export function useVerificationRateChart() {
 
   return { data: verificationSuccessRate, config };
 }
-
-// ── Legacy exports kept so existing tests don't break ────────────────────────
-import { fraudTrendData, fraudByTypeData, fraudSourcesData } from "@/data/fraud";
 
 export function useFraudTrendChart() {
   const config: ChartConfig = useMemo(

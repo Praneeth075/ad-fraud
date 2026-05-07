@@ -1,7 +1,4 @@
-﻿/**
- * @jest-environment jsdom
- */
-import React from "react";
+﻿import React from "react";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { FraudIncidentsTable } from "@/components/fraud/FraudIncidentsTable";
@@ -18,14 +15,13 @@ describe("FraudIncidentsTable", () => {
   it("renders a row for each incident", () => {
     render(<FraudIncidentsTable incidents={recentFraudIncidents} />);
     const rows = screen.getAllByRole("row");
-    // +1 for the header row
     expect(rows.length).toBe(recentFraudIncidents.length + 1);
   });
 
   it("renders empty table body when no incidents", () => {
     render(<FraudIncidentsTable incidents={[]} />);
     const rows = screen.getAllByRole("row");
-    expect(rows.length).toBe(1); // header only
+    expect(rows.length).toBe(1);
   });
 
   it("shows Blocked badge for blocked incidents", () => {

@@ -36,7 +36,6 @@ export function useFraudFilters() {
     setFilters(DEFAULT_FILTERS);
   }, []);
 
-  // In a real app this would filter against an API; here we just return all mock data
   const filteredIncidents = useMemo<FraudIncident[]>(() => {
     return recentFraudIncidents;
   }, []);

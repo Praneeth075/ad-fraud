@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import {
   Bell,
@@ -9,15 +10,10 @@ import {
   Sun,
   Moon,
   Monitor,
-  ShieldCheck,
   LayoutDashboard,
-  FileBarChart2,
-  Megaphone,
   AlertCircle,
   Settings,
   Users,
-  ShieldCheckIcon,
-  ActivitySquare,
   Menu,
   X,
   LogOut,
@@ -38,8 +34,6 @@ import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { useThemeContext } from "@/context/ThemeContext";
 import { cn } from "@/lib/utils";
 
-// ─── Per-module nav definitions ──────────────────────────────────────────────
-
 type NavItem = { label: string; href: string; icon: React.ElementType };
 
 const fraudNav: NavItem[] = [
@@ -54,8 +48,6 @@ const identityNav: NavItem[] = [
   { label: "Settings", href: "/identity/settings", icon: Settings },
 ];
 
-// ─── Component ───────────────────────────────────────────────────────────────
-
 export function Topbar() {
   const pathname = usePathname();
   const { resolvedTheme, setTheme } = useThemeContext();
@@ -67,23 +59,25 @@ export function Topbar() {
 
   return (
     <header className="sticky top-0 z-20 border-b border-border bg-card/95 backdrop-blur-sm">
-      {/* ── Main bar ── */}
       <div className="flex h-14 items-center gap-2 px-4">
-        {/* Logo */}
         <Link
           href={isIdentity ? "/identity" : "/fraud"}
           className="flex shrink-0 items-center gap-2 pr-3"
         >
-          <ShieldCheck className="size-5 text-primary" />
+          <Image
+            src="/M_FILTER_FAV_ICON.png"
+            alt={appName}
+            width={24}
+            height={24}
+            className="size-6 object-contain"
+          />
           <span className="hidden font-heading text-sm font-semibold tracking-tight sm:block">
             {appName}
           </span>
         </Link>
 
-        {/* Divider */}
         <div className="hidden h-5 w-px bg-border sm:block" />
 
-        {/* Horizontal nav — desktop */}
         <nav className="hidden items-center gap-0.5 sm:flex" aria-label="Main navigation">
           {navItems.map((item) => {
             const isActive =
@@ -109,7 +103,6 @@ export function Topbar() {
           })}
         </nav>
 
-        {/* Module switcher — always visible, right of nav */}
         <div className="ml-auto hidden items-center gap-1 rounded-lg border border-border bg-muted/40 p-0.5 md:flex">
           <Link
             href="/fraud"
@@ -135,9 +128,7 @@ export function Topbar() {
           </Link>
         </div>
 
-        {/* Right actions */}
         <div className="flex items-center gap-1.5 md:ml-3">
-          {/* Search */}
           <div className="relative hidden lg:block">
             <Search className="absolute left-2.5 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground" />
             <input
@@ -147,7 +138,6 @@ export function Topbar() {
             />
           </div>
 
-          {/* Theme toggle */}
           <div className="flex items-center rounded-lg border border-border bg-muted/50 p-0.5">
             {(
               [
@@ -172,12 +162,10 @@ export function Topbar() {
             ))}
           </div>
 
-          {/* Notifications */}
           <Button variant="ghost" size="icon-sm" aria-label="Notifications">
             <Bell />
           </Button>
 
-          {/* Admin dropdown */}
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <button
@@ -221,7 +209,6 @@ export function Topbar() {
             </DropdownMenuContent>
           </DropdownMenu>
 
-          {/* Mobile hamburger */}
           <Button
             variant="ghost"
             size="icon-sm"
@@ -234,7 +221,6 @@ export function Topbar() {
         </div>
       </div>
 
-      {/* ── Mobile nav drawer ── */}
       {mobileOpen && (
         <nav
           className="border-t border-border bg-card px-3 pb-3 pt-2 sm:hidden"
@@ -265,7 +251,6 @@ export function Topbar() {
                 </li>
               );
             })}
-            {/* Module switcher in mobile */}
             <li className="pt-2">
               <div className="flex gap-2">
                 <Link

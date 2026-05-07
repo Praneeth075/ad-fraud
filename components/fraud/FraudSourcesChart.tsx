@@ -10,20 +10,18 @@ import {
   type ChartConfig,
 } from "@/components/ui/chart";
 
-// Colors matching the screenshot exactly: blue, green, teal, orange, red
 const pieData = [
-  { name: "Source A", value: 28, color: "#3b82f6" }, // blue   — largest slice
-  { name: "Source B", value: 24, color: "#22c55e" }, // green
-  { name: "Source C", value: 19, color: "#06b6d4" }, // cyan
-  { name: "Source D", value: 16, color: "#f97316" }, // orange
-  { name: "Source E", value: 13, color: "#ef4444" }, // red    — smallest slice
+  { name: "Source A", value: 28, color: "#3b82f6" },
+  { name: "Source B", value: 24, color: "#22c55e" },
+  { name: "Source C", value: 19, color: "#06b6d4" },
+  { name: "Source D", value: 16, color: "#f97316" },
+  { name: "Source E", value: 13, color: "#ef4444" },
 ];
 
 const chartConfig: ChartConfig = Object.fromEntries(
   pieData.map((d) => [d.name, { label: d.name, color: d.color }])
 );
 
-// Custom label showing percentage inside each slice
 function renderCustomLabel({
   cx, cy, midAngle, innerRadius, outerRadius, percent,
 }: {
@@ -58,7 +56,6 @@ export function FraudSourcesChart() {
       </CardHeader>
       <CardContent className="pt-4">
         <div className="flex items-center gap-2">
-          {/* Pie */}
           <ChartContainer
             config={chartConfig}
             className="h-[180px] w-[180px] shrink-0"
@@ -84,7 +81,6 @@ export function FraudSourcesChart() {
             </PieChart>
           </ChartContainer>
 
-          {/* Legend */}
           <ul className="space-y-2">
             {pieData.map((item) => (
               <li key={item.name} className="flex items-center gap-2">

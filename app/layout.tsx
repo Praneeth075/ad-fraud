@@ -17,6 +17,11 @@ export const metadata: Metadata = {
   title: "FraudShield – Ad Fraud & Identity Platform",
   description:
     "Unified dashboard for Ad Fraud Detection and User Identity Verification",
+  icons: {
+    icon: "/M_FILTER_FAV_ICON.png",
+    shortcut: "/M_FILTER_FAV_ICON.png",
+    apple: "/M_FILTER_FAV_ICON.png",
+  },
 };
 
 export default function RootLayout({

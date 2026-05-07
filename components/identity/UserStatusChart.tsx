@@ -37,7 +37,6 @@ export function UserStatusChart() {
           </PieChart>
         </ChartContainer>
 
-        {/* Legend */}
         <div className="mt-2 space-y-1">
           {data.map((item) => (
             <div key={item.name} className="flex items-center gap-2 text-xs">

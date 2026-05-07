@@ -23,8 +23,6 @@ export function SettingsSection({ title, description, children, className }: Set
   );
 }
 
-// ── Reusable field row ────────────────────────────────────────────────────────
-
 type FieldRowProps = {
   label: string;
   hint?: string;
@@ -42,8 +40,6 @@ export function FieldRow({ label, hint, children }: FieldRowProps) {
     </div>
   );
 }
-
-// ── Toggle switch ─────────────────────────────────────────────────────────────
 
 type ToggleProps = {
   checked: boolean;
@@ -75,8 +71,6 @@ export function Toggle({ checked, onChange, label }: ToggleProps) {
   );
 }
 
-// ── Text input ────────────────────────────────────────────────────────────────
-
 type TextInputProps = React.InputHTMLAttributes<HTMLInputElement>;
 
 export function TextInput({ className, ...props }: TextInputProps) {
@@ -90,8 +84,6 @@ export function TextInput({ className, ...props }: TextInputProps) {
     />
   );
 }
-
-// ── Select ────────────────────────────────────────────────────────────────────
 
 type SelectInputProps = React.SelectHTMLAttributes<HTMLSelectElement> & {
   options: { value: string; label: string }[];

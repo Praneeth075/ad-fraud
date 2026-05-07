@@ -12,7 +12,6 @@ export function ScanResultsPanel() {
         <CardTitle className="text-sm">Scan Results</CardTitle>
       </CardHeader>
       <CardContent className="space-y-4 pt-4">
-        {/* Phone Number Scan */}
         <div>
           <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
             Phone Number Scan
@@ -39,7 +38,6 @@ export function ScanResultsPanel() {
           )}
         </div>
 
-        {/* ID Document Scan */}
         <div>
           <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
             ID Document Scan
@@ -55,7 +53,6 @@ export function ScanResultsPanel() {
           </div>
         </div>
 
-        {/* Face Match */}
         <div>
           <div className="mb-2 flex items-center justify-between">
             <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">

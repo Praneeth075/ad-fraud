@@ -17,13 +17,11 @@ import {
 import { useThemeContext } from "@/context/ThemeContext";
 import { cn } from "@/lib/utils";
 
-// ── Mock API keys ─────────────────────────────────────────────────────────────
 const mockApiKeys = [
   { id: "key_1", name: "Production Key",   key: "fs_live_xK9mP2qR7nL4vT8wY3jH6cB", created: "Oct 1, 2024",  lastUsed: "Today" },
   { id: "key_2", name: "Development Key",  key: "fs_test_aZ5dW1eU9oI2sN6fG0hJ4kM", created: "Sep 15, 2024", lastUsed: "Yesterday" },
 ];
 
-// ── Tabs ──────────────────────────────────────────────────────────────────────
 const tabs = [
   { id: "profile",       label: "Profile",       icon: User },
   { id: "notifications", label: "Notifications", icon: Bell },
@@ -39,7 +37,6 @@ export default function FraudSettingsPage() {
   const [activeTab, setActiveTab] = React.useState<TabId>("profile");
   const { resolvedTheme, setTheme } = useThemeContext();
 
-  // Profile state
   const [profile, setProfile] = React.useState({
     name: "Admin User",
     email: "admin@fraudshield.io",
@@ -49,7 +46,6 @@ export default function FraudSettingsPage() {
     language: "en",
   });
 
-  // Notification toggles
   const [notifs, setNotifs] = React.useState({
     emailAlerts: true,
     highIvtAlerts: true,
@@ -59,11 +55,9 @@ export default function FraudSettingsPage() {
     slackAlerts: false,
   });
 
-  // Security state
   const [twoFactor, setTwoFactor] = React.useState(false);
   const [sessionTimeout, setSessionTimeout] = React.useState("30");
 
-  // API key visibility
   const [visibleKeys, setVisibleKeys] = React.useState<Record<string, boolean>>({});
   const [copied, setCopied] = React.useState<string | null>(null);
 
@@ -87,7 +81,6 @@ export default function FraudSettingsPage() {
       />
 
       <div className="flex flex-col gap-6 lg:flex-row lg:items-start">
-        {/* ── Sidebar tabs ── */}
         <nav className="flex shrink-0 flex-row gap-1 overflow-x-auto lg:w-44 lg:flex-col">
           {tabs.map(({ id, label, icon: Icon }) => (
             <button
@@ -106,10 +99,8 @@ export default function FraudSettingsPage() {
           ))}
         </nav>
 
-        {/* ── Tab content ── */}
         <div className="min-w-0 flex-1 space-y-5">
 
-          {/* ── PROFILE ── */}
           {activeTab === "profile" && (
             <>
               <SettingsSection
@@ -182,7 +173,6 @@ export default function FraudSettingsPage() {
             </>
           )}
 
-          {/* ── NOTIFICATIONS ── */}
           {activeTab === "notifications" && (
             <SettingsSection
               title="Notification Preferences"
@@ -214,7 +204,6 @@ export default function FraudSettingsPage() {
             </SettingsSection>
           )}
 
-          {/* ── APPEARANCE ── */}
           {activeTab === "appearance" && (
             <SettingsSection
               title="Appearance"
@@ -233,7 +222,6 @@ export default function FraudSettingsPage() {
                           : "border-border text-muted-foreground hover:border-muted-foreground"
                       )}
                     >
-                      {/* Mini preview swatch */}
                       <div className={cn(
                         "h-10 w-16 rounded-md border border-border",
                         t === "dark"   ? "bg-[#111827]" :
@@ -263,7 +251,6 @@ export default function FraudSettingsPage() {
             </SettingsSection>
           )}
 
-          {/* ── SECURITY ── */}
           {activeTab === "security" && (
             <>
               <SettingsSection
@@ -331,7 +318,6 @@ export default function FraudSettingsPage() {
             </>
           )}
 
-          {/* ── API KEYS ── */}
           {activeTab === "api" && (
             <>
               <SettingsSection
@@ -432,7 +418,6 @@ export default function FraudSettingsPage() {
             </>
           )}
 
-          {/* ── INTEGRATIONS ── */}
           {activeTab === "integrations" && (
             <SettingsSection
               title="Integrations"

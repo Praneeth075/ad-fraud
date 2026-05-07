@@ -17,7 +17,6 @@ export default function FraudDashboardPage() {
   const { filters, updateFilter, resetFilters, filteredIncidents } =
     useFraudFilters();
 
-  // Live clock — updates every minute
   const [now, setNow] = React.useState(() => new Date());
   React.useEffect(() => {
     const id = setInterval(() => setNow(new Date()), 60_000);
@@ -26,7 +25,6 @@ export default function FraudDashboardPage() {
 
   return (
     <div className="space-y-4">
-      {/* ── Page header with live date/time ── */}
       <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h1 className="font-heading text-xl font-semibold">
@@ -36,7 +34,6 @@ export default function FraudDashboardPage() {
             Monitoring fraudulent ad traffic in real time
           </p>
         </div>
-        {/* Live date + time badge */}
         <div className="flex items-center gap-1.5 rounded-lg border border-border bg-muted/40 px-3 py-1.5 text-xs text-muted-foreground">
           <Clock className="size-3.5 text-green-400" />
           <span className="font-medium text-foreground">
@@ -48,10 +45,7 @@ export default function FraudDashboardPage() {
         </div>
       </div>
 
-      {/* ── Two-column layout: narrow filters | wide content ── */}
       <div className="flex flex-col gap-4 lg:flex-row lg:items-start">
-
-        {/* ── LEFT: Filters panel ── */}
         <aside className="w-full shrink-0 lg:w-44 xl:w-48">
           <FraudFiltersPanel
             filters={filters}
@@ -60,10 +54,7 @@ export default function FraudDashboardPage() {
           />
         </aside>
 
-        {/* ── RIGHT: Dashboard content ── */}
         <div className="min-w-0 flex-1 space-y-4">
-
-          {/* KPI row */}
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-5">
             <StatCard
               title="Overall Fraud Rate"
@@ -89,21 +80,19 @@ export default function FraudDashboardPage() {
             />
             <StatCard
               title="Revenue Saved"
-              value={`$${fraudKPIs.revenueSaved.toLocaleString()}`}
+              value={`${fraudKPIs.revenueSaved.toLocaleString()}`}
               subtitle={`as of ${fraudKPIs.reportDate}`}
               valueClassName="text-green-500"
               className="col-span-2 sm:col-span-1"
             />
           </div>
 
-          {/* Charts row */}
           <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
             <FraudTrendChart />
             <FraudByTypeChart />
             <FraudHotspotMap />
           </div>
 
-          {/* Bottom row */}
           <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
             <div className="md:col-span-1">
               <FraudSourcesChart />
@@ -112,7 +101,6 @@ export default function FraudDashboardPage() {
               <FraudIncidentsTable incidents={filteredIncidents} />
             </div>
           </div>
-
         </div>
       </div>
     </div>

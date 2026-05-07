@@ -22,7 +22,6 @@ export function FraudTrendChart() {
       <CardHeader className="border-b border-border pb-3">
         <div className="flex items-center justify-between">
           <CardTitle className="text-sm">Ad Fraud Trend (Daily)</CardTitle>
-          {/* Live "as of today" badge */}
           <span className="rounded-full bg-green-500/15 px-2 py-0.5 text-[10px] font-medium text-green-400">
             Live · {fraudKPIs.reportDate}
           </span>

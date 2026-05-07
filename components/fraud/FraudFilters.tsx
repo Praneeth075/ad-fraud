@@ -18,15 +18,11 @@ import {
 } from "@/data/fraud";
 import type { FraudFilters } from "@/hooks/useFraudFilters";
 
-// ─── Types ────────────────────────────────────────────────────────────────────
-
 type FraudFiltersProps = {
   filters: FraudFilters;
   onUpdate: <K extends keyof FraudFilters>(key: K, value: FraudFilters[K]) => void;
   onReset: () => void;
 };
-
-// ─── Sub-components ───────────────────────────────────────────────────────────
 
 function FilterSelect({
   label,
@@ -56,8 +52,6 @@ function FilterSelect({
     </div>
   );
 }
-
-// ─── Date Range Picker ────────────────────────────────────────────────────────
 
 function DateRangePicker({
   value,
@@ -127,15 +121,12 @@ function DateRangePicker({
   );
 }
 
-// ─── Main Panel ───────────────────────────────────────────────────────────────
-
 export function FraudFiltersPanel({ filters, onUpdate, onReset }: FraudFiltersProps) {
-  // Default date range = start of current month → today
   const [dateRange, setDateRange] = React.useState<DateRange | undefined>(() => {
     const now = new Date();
     return {
-      from: new Date(now.getFullYear(), now.getMonth(), 1), // 1st of this month
-      to: now,                                               // today
+      from: new Date(now.getFullYear(), now.getMonth(), 1),
+      to: now,
     };
   });
 

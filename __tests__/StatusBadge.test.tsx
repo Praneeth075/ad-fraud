@@ -1,7 +1,4 @@
-﻿/**
- * @jest-environment jsdom
- */
-import React from "react";
+﻿import React from "react";
 import { render, screen } from "@testing-library/react";
 import { StatusBadge } from "@/components/shared/StatusBadge";
 

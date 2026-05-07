@@ -1,11 +1,7 @@
-// ─── Identity Verification Mock Data ─────────────────────────────────────────
-// All dates generated dynamically relative to today.
-
-import { format, subDays, subHours } from "date-fns";
+import { format, subDays } from "date-fns";
 
 const today = new Date();
 
-// ── Types ─────────────────────────────────────────────────────────────────────
 export type VerificationStatus = "Verified" | "Pending" | "Failed";
 
 export type VerificationRecord = {
@@ -16,7 +12,6 @@ export type VerificationRecord = {
   status: VerificationStatus;
 };
 
-// ── Verification history — relative to today ──────────────────────────────────
 export const verificationHistory: VerificationRecord[] = [
   {
     id: "VR-001",
@@ -69,21 +64,18 @@ export const verificationHistory: VerificationRecord[] = [
   },
 ];
 
-// ── User status distribution ──────────────────────────────────────────────────
 export const userStatusDistribution = [
   { name: "Verified", value: 62, color: "#22c55e" },
   { name: "Pending",  value: 28, color: "#f59e0b" },
   { name: "Failed",   value: 10, color: "#ef4444" },
 ];
 
-// ── Verification success rate — last 30 days ──────────────────────────────────
 export const verificationSuccessRate = Array.from({ length: 11 }, (_, i) => {
   const base = 55 + i * 3.5;
   const rate = Math.min(100, Math.round(base + Math.sin(i * 0.8) * 5));
   return { day: i * 10, rate };
 });
 
-// ── Mock user profile ─────────────────────────────────────────────────────────
 export const mockUserProfile = {
   fullName: "Jane Doe",
   dateOfBirth: "1990-05-14",
@@ -91,7 +83,6 @@ export const mockUserProfile = {
   nationalId: "ID-987654321",
 };
 
-// ── Scan results ──────────────────────────────────────────────────────────────
 export const scanResults = {
   phoneNumber: "+1 (555) 123-4567",
   phoneVerified: true,
@@ -100,7 +91,6 @@ export const scanResults = {
   faceMatchStatus: "Comparing",
 };
 
-// ── Identity KPI stats — "today" values ──────────────────────────────────────
 export const identityStats = {
   totalUsers: 4_821,
   verifiedToday: 142,

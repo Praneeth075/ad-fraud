@@ -1,12 +1,7 @@
-// ─── Ad Fraud Mock Data ───────────────────────────────────────────────────────
-// All dates are generated dynamically relative to today so the dashboard
-// always shows current / up-to-date data.
-
 import { format, subDays, subHours, subMinutes } from "date-fns";
 
 const today = new Date();
 
-// ── KPIs ──────────────────────────────────────────────────────────────────────
 export const fraudKPIs = {
   overallFraudRate: 8.4,
   fraudRateDelta: -0.5,
@@ -14,14 +9,12 @@ export const fraudKPIs = {
   validTraffic: 1_141_010,
   invalidTraffic: 104_668,
   revenueSaved: 3_240,
-  reportDate: format(today, "MMM d, yyyy"),   // e.g. "May 6, 2026"
-  reportTime: format(today, "HH:mm"),          // e.g. "14:32"
+  reportDate: format(today, "MMM d, yyyy"),
+  reportTime: format(today, "HH:mm"),
 };
 
-// ── Trend — last 30 days, one point every 2 days ──────────────────────────────
 export const fraudTrendData = Array.from({ length: 15 }, (_, i) => {
   const date = subDays(today, 28 - i * 2);
-  // Simulate a realistic IVT curve with some randomness seeded by index
   const base = 8 + Math.sin(i * 0.7) * 6;
   const ivt = Math.max(2, Math.round(base + (i % 3) * 2));
   const secondary = Math.max(5, Math.round(base * 1.8 + (i % 4) * 3));
@@ -32,7 +25,6 @@ export const fraudTrendData = Array.from({ length: 15 }, (_, i) => {
   };
 });
 
-// ── Fraud by type ─────────────────────────────────────────────────────────────
 export const fraudByTypeData = [
   { type: "Bots",        value: 35_000, color: "#3b82f6" },
   { type: "Click Farm",  value: 28_000, color: "#22c55e" },
@@ -41,7 +33,6 @@ export const fraudByTypeData = [
   { type: "Hidden Ads",  value: 9_000,  color: "#ef4444" },
 ];
 
-// ── Fraud sources ─────────────────────────────────────────────────────────────
 export const fraudSourcesData = [
   { name: "Source A", value: 28, color: "#3b82f6" },
   { name: "Source B", value: 24, color: "#22c55e" },
@@ -50,7 +41,6 @@ export const fraudSourcesData = [
   { name: "Source E", value: 13, color: "#ef4444" },
 ];
 
-// ── Incident type ─────────────────────────────────────────────────────────────
 export type FraudIncident = {
   timestamp: string;
   campaignId: string;
@@ -63,7 +53,6 @@ export type FraudIncident = {
   action: "Blocked" | "Flagged" | "Allowed";
 };
 
-// ── Recent incidents — timestamps relative to right now ───────────────────────
 export const recentFraudIncidents: FraudIncident[] = [
   {
     timestamp: format(subMinutes(today, 3),  "MMM d HH:mm:ss"),
@@ -107,7 +96,6 @@ export const recentFraudIncidents: FraudIncident[] = [
   },
 ];
 
-// ── Hotspots ──────────────────────────────────────────────────────────────────
 export const fraudHotspots = [
   { country: "USA",    lat: 38,   lng: -97,  intensity: 85, color: "#f97316" },
   { country: "Russia", lat: 62,   lng: 100,  intensity: 72, color: "#ef4444" },
@@ -117,7 +105,6 @@ export const fraudHotspots = [
   { country: "UK",     lat: 54,   lng: -2,   intensity: 30, color: "#eab308" },
 ];
 
-// ── Filter options ────────────────────────────────────────────────────────────
 export const campaignOptions   = ["All Campaigns", "Holiday Boost", "App Installs", "Web Traffic"];
 export const trafficSourceOptions = ["All", "DSPs", "Ad Networks", "Direct"];
 export const fraudTypeOptions  = ["All", "IVT", "Bots", "Click Farming", "Geo Fraud"];

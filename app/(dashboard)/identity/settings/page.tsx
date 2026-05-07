@@ -32,7 +32,6 @@ export default function IdentitySettingsPage() {
   const [activeTab, setActiveTab] = React.useState<TabId>("profile");
   const { resolvedTheme, setTheme } = useThemeContext();
 
-  // Profile
   const [profile, setProfile] = React.useState({
     name: "Jane Doe",
     email: "jane.doe@identityguard.io",
@@ -41,7 +40,6 @@ export default function IdentitySettingsPage() {
     timezone: "America/New_York",
   });
 
-  // Verification settings
   const [verif, setVerif] = React.useState({
     autoApprove: false,
     requireFaceMatch: true,
@@ -52,7 +50,6 @@ export default function IdentitySettingsPage() {
     strictMode: false,
   });
 
-  // Notifications
   const [notifs, setNotifs] = React.useState({
     verificationComplete: true,
     verificationFailed: true,
@@ -62,7 +59,6 @@ export default function IdentitySettingsPage() {
     complianceAlerts: true,
   });
 
-  // API key visibility
   const [showKey, setShowKey] = React.useState(false);
   const [copied, setCopied] = React.useState(false);
   const apiKey = "ig_live_mK7pQ3rS8nL5vT9wY2jH4cB1xZ6";
@@ -81,7 +77,6 @@ export default function IdentitySettingsPage() {
       />
 
       <div className="flex flex-col gap-6 lg:flex-row lg:items-start">
-        {/* ── Sidebar tabs ── */}
         <nav className="flex shrink-0 flex-row gap-1 overflow-x-auto lg:w-44 lg:flex-col">
           {tabs.map(({ id, label, icon: Icon }) => (
             <button
@@ -100,10 +95,8 @@ export default function IdentitySettingsPage() {
           ))}
         </nav>
 
-        {/* ── Tab content ── */}
         <div className="min-w-0 flex-1 space-y-5">
 
-          {/* ── PROFILE ── */}
           {activeTab === "profile" && (
             <>
               <SettingsSection
@@ -153,7 +146,6 @@ export default function IdentitySettingsPage() {
             </>
           )}
 
-          {/* ── VERIFICATION ── */}
           {activeTab === "verification" && (
             <>
               <SettingsSection
@@ -232,7 +224,6 @@ export default function IdentitySettingsPage() {
             </>
           )}
 
-          {/* ── NOTIFICATIONS ── */}
           {activeTab === "notifications" && (
             <SettingsSection
               title="Notification Preferences"
@@ -263,7 +254,6 @@ export default function IdentitySettingsPage() {
             </SettingsSection>
           )}
 
-          {/* ── APPEARANCE ── */}
           {activeTab === "appearance" && (
             <SettingsSection
               title="Appearance"
@@ -306,7 +296,6 @@ export default function IdentitySettingsPage() {
             </SettingsSection>
           )}
 
-          {/* ── COMPLIANCE ── */}
           {activeTab === "compliance" && (
             <SettingsSection
               title="Compliance & Data Retention"
@@ -346,7 +335,6 @@ export default function IdentitySettingsPage() {
             </SettingsSection>
           )}
 
-          {/* ── API ── */}
           {activeTab === "api" && (
             <>
               <SettingsSection
